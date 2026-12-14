@@ -29,6 +29,9 @@
   updateThemeColor();
   themeToggle?.addEventListener('click', toggleTheme);
 
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
   function closeMenu() {
     navLinks?.classList.remove('is-open');
     menuToggle?.setAttribute('aria-expanded', 'false');
