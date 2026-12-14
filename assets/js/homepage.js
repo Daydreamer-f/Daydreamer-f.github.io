@@ -86,6 +86,55 @@
     });
   }
 
+  // News: size the scroll box to show exactly the first N entries.
+  const newsScroll = document.getElementById('news-scroll');
+
+  function sizeNews() {
+    if (!newsScroll) return;
+    const items = newsScroll.querySelectorAll('.news-list > li');
+    const visible = parseInt(newsScroll.dataset.visible, 10) || 3;
+    if (items.length <= visible) {
+      newsScroll.style.maxHeight = 'none';
+      return;
+    }
+    const top = items[0].offsetTop;
+    const last = items[visible - 1];
+    newsScroll.style.maxHeight = Math.ceil(last.offsetTop + last.offsetHeight - top) + 'px';
+  }
+
+  sizeNews();
+  window.addEventListener('load', sizeNews);
+  document.fonts?.ready.then(sizeNews);
+  let newsTimer;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(newsTimer);
+    newsTimer = window.setTimeout(sizeNews, 120);
+  });
+
+  // Publication preview videos: play only while on screen; stay still for reduced motion.
+  const previewVideos = Array.from(document.querySelectorAll('.publication-video'));
+
+  if (reduceMotion) {
+    previewVideos.forEach(function (video) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  } else if ('IntersectionObserver' in window && previewVideos.length) {
+    const videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.play().catch(function () {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    previewVideos.forEach(function (video) {
+      videoObserver.observe(video);
+    });
+  }
+
   if (reduceMotion) return;
 
   const canvas = document.getElementById('motion-canvas');

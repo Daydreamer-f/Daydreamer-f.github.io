@@ -51,30 +51,55 @@ news:
     text: I joined the Stanford Vision & Learning Lab as a research intern.
 
 publications:
+  - venue: arXiv
+    year: 2026
+    title: "BeyondContact: Function-Aware Retargeting of Human–Object Interactions to Humanoids and New Objects"
+    preview_video: /assets/video/publication_preview/beyondcontact.mp4
+    preview: /assets/img/publication_preview/beyondcontact.jpg
+    authors: >-
+      <strong>Yusu Fang</strong>,
+      Zhenyu Wei<sup>*</sup>,
+      Jingze Zhang<sup>*</sup>,
+      <a href="https://faculty.sist.shanghaitech.edu.cn/faculty/wangjingya" target="_blank" rel="noopener noreferrer">Jingya Wang</a>,
+      <a href="https://buzz-beater.github.io/" target="_blank" rel="noopener noreferrer">Baoxiong Jia<sup>†</sup></a>, and
+      <a href="https://siyuanhuang.com/" target="_blank" rel="noopener noreferrer">Siyuan Huang<sup>†</sup></a>
+    note: arXiv 2026
+    links:
+      - label: arXiv
+        url: https://arxiv.org/abs/2612.08389
+      - label: PDF
+        url: https://arxiv.org/pdf/2612.08389
+      - label: Code
+        url: https://github.com/Daydreamer-f/BeyondContact
+      - label: Project
+        url: https://daydreamer-f.github.io/BeyondContact/
   - venue: NeurIPS
     year: 2026
     title: "HumanScore: Benchmarking Human Motions in Generated Videos"
-    preview: /assets/img/publication_preview/humanscore.png
+    preview_video: /assets/video/publication_preview/humanscore.mp4
+    preview: /assets/img/publication_preview/humanscore.jpg
     authors: >-
-      <strong>Yusu Fang<sup>*</sup></strong>,
       <a href="https://ai.stanford.edu/~xtiange/" target="_blank" rel="noopener noreferrer">Tiange Xiang<sup>*</sup></a>,
+      <strong>Yusu Fang<sup>*</sup></strong>,
       <a href="https://tian-a-tan.github.io/" target="_blank" rel="noopener noreferrer">Tian Tan</a>,
       <a href="https://schuetz.su.domains/" target="_blank" rel="noopener noreferrer">Narayan Schuetz</a>,
       <a href="https://profiles.stanford.edu/scott-delp" target="_blank" rel="noopener noreferrer">Scott Delp</a>,
-      <a href="https://profiles.stanford.edu/fei-fei-li" target="_blank" rel="noopener noreferrer">Li Fei-Fei</a>, and
-      <a href="https://stanford.edu/~eadeli/" target="_blank" rel="noopener noreferrer">Ehsan Adeli</a>
-    note: Conference on Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track
+      <a href="https://profiles.stanford.edu/fei-fei-li" target="_blank" rel="noopener noreferrer">Li Fei-Fei<sup>†</sup></a>, and
+      <a href="https://stanford.edu/~eadeli/" target="_blank" rel="noopener noreferrer">Ehsan Adeli<sup>†</sup></a>
+    note: NeurIPS 2026
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2604.20157
-      - label: Website
-        url: https://humanscore.stanford.edu
       - label: PDF
         url: https://arxiv.org/pdf/2604.20157
+      - label: Code
+        url: https://github.com/tiangexiang/HumanScore
+      - label: Project
+        url: https://humanscore.stanford.edu
   - venue: 3DV
     year: 2026
     title: "SocialGen: Modeling Multi-Human Social Interaction with Language Models"
-    preview: /assets/img/publication_preview/socialgen.png
+    preview: /assets/img/publication_preview/socialgen.gif
     authors: >-
       <a href="https://heng14.github.io/" target="_blank" rel="noopener noreferrer">Heng Yu<sup>*</sup></a>,
       <a href="https://juzezhang.github.io/" target="_blank" rel="noopener noreferrer">Juze Zhang<sup>*</sup></a>,
@@ -83,7 +108,7 @@ publications:
       <a href="https://ai.stanford.edu/~xtiange/" target="_blank" rel="noopener noreferrer">Tiange Xiang</a>,
       <a href="https://www.niebles.net/" target="_blank" rel="noopener noreferrer">Juan Carlos Niebles</a>, and
       <a href="https://stanford.edu/~eadeli/" target="_blank" rel="noopener noreferrer">Ehsan Adeli</a>
-    note: International Conference on 3D Vision (3DV)
+    note: 3DV 2026
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2503.22906
@@ -104,7 +129,7 @@ publications:
       <a href="https://stanford.edu/~gordonwz/" target="_blank" rel="noopener noreferrer">Gordon Wetzstein</a>,
       <a href="https://profiles.stanford.edu/fei-fei-li" target="_blank" rel="noopener noreferrer">Li Fei-Fei</a>, and
       <a href="https://stanford.edu/~eadeli/" target="_blank" rel="noopener noreferrer">Ehsan Adeli</a>
-    note: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+    note: CVPR 2025
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2412.10523
@@ -132,12 +157,12 @@ education:
     logo_alt: Peking University emblem
 
 experiences:
-  - institution: Beijing Institute for General Artificial Intelligence (BIGAI)
+  - institution: BIGAI
     url: https://www.bigai.ai/
     logo: /assets/img/affiliations/bigai.png
-    logo_alt: Beijing Institute for General Artificial Intelligence logo
+    logo_alt: BIGAI logo
     role: Research Intern
-    period: Apr 2026 – Present
+    period: Apr 2026 – Aug 2026
     location: Beijing, China
     advisor: Dr. Siyuan Huang
     advisor_url: https://siyuanhuang.com/
@@ -168,4 +193,4 @@ experiences:
 
 I am a first-year Ph.D. student in [Robotics at Carnegie Mellon University](https://www.ri.cmu.edu/education/academic-programs/doctoral-robotics-program/), where I am fortunate to be co-advised by [Prof. Deva Ramanan](https://www.cs.cmu.edu/~deva/){: .plain} and [Prof. Sebastian Scherer](https://theairlab.org/team/sebastian/){: .plain}. I received my B.S. in Electrical Engineering and Computer Science from [Peking University](https://eecs.pku.edu.cn/en/) in July 2026.
 
-I am currently a research intern at the [Beijing Institute for General Artificial Intelligence (**BIGAI**)](https://www.bigai.ai/){: .plain}, working with [Dr. Siyuan Huang](https://siyuanhuang.com/){: .plain}. Previously, I worked with [Prof. Ehsan Adeli](https://stanford.edu/~eadeli/){: .plain} at the [**Stanford** Vision & Learning Lab](https://svl.stanford.edu/){: .plain}, and with [Prof. Lingjie Liu](https://lingjie0206.github.io/){: .plain} and [Prof. Kostas Daniilidis](https://www.cis.upenn.edu/~kostas/){: .plain} at the [**Penn** GRASP Laboratory](https://www.grasp.upenn.edu/){: .plain}.
+Previously, I worked with [Dr. Siyuan Huang](https://siyuanhuang.com/){: .plain} at [**BIGAI**](https://www.bigai.ai/){: .plain}, with [Prof. Ehsan Adeli](https://stanford.edu/~eadeli/){: .plain} at the [**Stanford** Vision & Learning Lab](https://svl.stanford.edu/){: .plain}, and with [Prof. Lingjie Liu](https://lingjie0206.github.io/){: .plain} and [Prof. Kostas Daniilidis](https://www.cis.upenn.edu/~kostas/){: .plain} at the [**Penn** GRASP Laboratory](https://www.grasp.upenn.edu/){: .plain}.

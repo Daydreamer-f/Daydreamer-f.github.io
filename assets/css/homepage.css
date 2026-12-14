@@ -682,6 +682,45 @@ html[data-theme="dark"] .portrait-image--dark {
   line-height: 1.2;
 }
 
+/* News: show three entries, scroll for the rest (height set by homepage.js). */
+.news-scroll {
+  max-height: 222px;
+  padding-right: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+}
+
+.news-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.news-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-scroll::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--line-soft);
+}
+
+.news-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.news-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .news-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) var(--line-soft);
+  }
+}
+
 .news-list {
   margin: 0;
   padding: 0;
@@ -729,7 +768,7 @@ html[data-theme="dark"] .portrait-image--dark {
   border: 1px solid var(--line-soft);
   border-radius: 20px;
   display: grid;
-  grid-template-columns: 265px minmax(0, 1fr);
+  grid-template-columns: 300px minmax(0, 1fr);
   background: var(--surface);
   box-shadow: var(--shadow);
   transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
@@ -741,10 +780,15 @@ html[data-theme="dark"] .portrait-image--dark {
   transform: translateY(-4px);
 }
 
+/* 16:9 inset frame so video/GIF previews are shown whole, not cropped. */
 .publication-visual {
   position: relative;
-  min-height: 190px;
+  align-self: center;
+  margin: 16px 0 16px 16px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
   background: var(--bg-deep);
 }
 
@@ -756,7 +800,8 @@ html[data-theme="dark"] .portrait-image--dark {
   pointer-events: none;
 }
 
-.publication-visual img {
+.publication-visual img,
+.publication-visual video {
   width: 100%;
   height: 100%;
   display: block;
@@ -764,15 +809,16 @@ html[data-theme="dark"] .portrait-image--dark {
   transition: transform 600ms ease;
 }
 
-.publication-card:hover .publication-visual img {
+.publication-card:hover .publication-visual img,
+.publication-card:hover .publication-visual video {
   transform: scale(1.035);
 }
 
 .venue-badge {
   position: absolute;
   z-index: 2;
-  top: 14px;
-  left: 14px;
+  top: 10px;
+  left: 10px;
   padding: 5px 10px;
   border-radius: 7px 10px 10px 10px;
   background: var(--accent);
@@ -1177,8 +1223,7 @@ html[data-theme="dark"] .venue-badge {
   }
 
   .publication-visual {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+    margin: 14px 14px 0;
   }
 
   .publication-copy {

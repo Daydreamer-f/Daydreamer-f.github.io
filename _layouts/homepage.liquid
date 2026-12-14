@@ -28,7 +28,7 @@
     </script>
 
     <link rel="icon" href="assets/img/icon.png">
-    <link rel="stylesheet" href="assets/css/homepage.css?v=20261007-plain">
+    <link rel="stylesheet" href="assets/css/homepage.css?v=20261214-news-video">
   </head>
 
   <body>
@@ -127,14 +127,16 @@
           <h2>News</h2>
           <span class="section-rule"></span>
         </div>
-        <ol class="news-list">
-          {% for item in page.news %}
-            <li>
-              <time datetime="{{ item.datetime }}">{{ item.date }}</time>
-              <div>{{ item.text }}</div>
-            </li>
-          {% endfor %}
-        </ol>
+        <div class="news-scroll" id="news-scroll" data-visible="3" tabindex="0" role="region" aria-label="News (scroll for more)">
+          <ol class="news-list">
+            {% for item in page.news %}
+              <li>
+                <time datetime="{{ item.datetime }}">{{ item.date }}</time>
+                <div>{{ item.text }}</div>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
       </section>
 
       <section class="content-section reveal" id="publications">
@@ -147,7 +149,11 @@
           {% for publication in page.publications %}
             <article class="publication-card">
               <div class="publication-visual">
-                <img src="{{ publication.preview | remove_first: '/' }}" alt="Preview for {{ publication.title }}" loading="lazy">
+                {% if publication.preview_video %}
+                  <video class="publication-video" src="{{ publication.preview_video | remove_first: '/' }}"{% if publication.preview %} poster="{{ publication.preview | remove_first: '/' }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="Preview video for {{ publication.title }}"></video>
+                {% else %}
+                  <img src="{{ publication.preview | remove_first: '/' }}" alt="Preview for {{ publication.title }}" loading="lazy">
+                {% endif %}
                 <span class="venue-badge">{{ publication.venue }} · {{ publication.year }}</span>
               </div>
               <div class="publication-copy">
@@ -165,7 +171,7 @@
             </article>
           {% endfor %}
         </div>
-        <p class="publication-footnote"><sup>*</sup> Equal contribution. See the complete list on <a href="https://scholar.google.com/citations?hl=en&user=RZiiW3gAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+        <p class="publication-footnote"><sup>*</sup> Equal contribution. <sup>†</sup> Equal advising. See the complete list on <a href="https://scholar.google.com/citations?hl=en&user=RZiiW3gAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
       </section>
 
       <section class="content-section reveal" id="education">
@@ -232,6 +238,6 @@
       </div>
     </footer>
 
-    <script src="assets/js/homepage.js?v=20261007-plain" defer></script>
+    <script src="assets/js/homepage.js?v=20261214-news-video" defer></script>
   </body>
 </html>
